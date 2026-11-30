@@ -304,7 +304,7 @@ namespace NetmonetInstaller.Services
             Logger logger)
         {
             if (services == null || services.Length == 0)
-                services = new string[] { "NM_SOFT", "NM_UPDATER" };
+                services = new string[] { "NM SOFT", "NM UPDATER" };
 
             if (!Directory.Exists(rsoftInstallDir))
                 Directory.CreateDirectory(rsoftInstallDir);

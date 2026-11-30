@@ -116,7 +116,7 @@ namespace NetmonetInstaller.Services
             }
             CheckCancelled(isCancelled);
 
-            // 8. Scheduled task for restarting NM_SOFT and NM_UPDATER
+            // 8. Scheduled task for restarting NM SOFT and NM UPDATER
             if (options.CreateScheduledTask)
             {
                 Report(statusCallback, 94, "Создание задания в планировщике задач...");

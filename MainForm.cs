@@ -450,7 +450,7 @@ namespace NetmonetInstaller
             _chkIikoCreateTask.Location = new Point(6, 40);
             _chkIikoCreateTask.Size = new Size(112, 18);
             _chkIikoCreateTask.Checked = true;
-            _toolTip.SetToolTip(_chkIikoCreateTask, "Создать задачу перезапуска служб NM_SOFT и NM_UPDATER");
+            _toolTip.SetToolTip(_chkIikoCreateTask, "Создать задачу перезапуска служб NM SOFT и NM UPDATER");
             grpSystemTools.Controls.Add(_chkIikoCreateTask);
 
             _txtIikoTaskTime = new TextBox();
@@ -565,7 +565,7 @@ namespace NetmonetInstaller
 
             // 2. Task Scheduler for R-Keeper 7
             GroupBox grpTask = new GroupBox();
-            grpTask.Text = "2. Планировщик (NM_SOFT, NM_UPDATER)";
+            grpTask.Text = "2. Планировщик (NM SOFT, NM UPDATER)";
             grpTask.Location = new Point(4, 140);
             grpTask.Size = new Size(gw, 44);
             grpTask.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;

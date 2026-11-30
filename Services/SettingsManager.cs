@@ -228,7 +228,7 @@ namespace NetmonetInstaller.Services
         {
             get
             {
-                string raw = _ini.GetValue("RSoft", "Services", "NM_SOFT,NM_UPDATER");
+                string raw = _ini.GetValue("RSoft", "Services", "NM SOFT,NM UPDATER");
                 string[] parts = raw.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                 for (int i = 0; i < parts.Length; i++) parts[i] = parts[i].Trim();
                 return parts;
