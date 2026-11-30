@@ -894,7 +894,9 @@ namespace NetmonetInstaller
             _txtRkTaskTime.Text = _settings.TaskDefaultTime;
 
             _txtRemoteUrl.Text = _settings.RemoteSettingsUrl;
-            _txtIniPreview.Text = _settings.RawContent ?? "";
+            _txtIniPreview.Text = SettingsManager.NormalizeToCrLf(_settings.RawContent ?? "");
+            _txtIniPreview.SelectionStart = 0;
+            _txtIniPreview.SelectionLength = 0;
 
             if (string.IsNullOrEmpty(_txtWin7DownloadDir.Text))
                 _txtWin7DownloadDir.Text = _settings.DownloadTempDir;

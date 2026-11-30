@@ -31,6 +31,12 @@ namespace NetmonetInstaller.Services
             _rawContent = "";
         }
 
+        public static string NormalizeToCrLf(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return "";
+            return text.Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", "\r\n");
+        }
+
         public void LoadLocalOrEmbedded(Logger logger)
         {
             if (!File.Exists(_localPath))
@@ -38,7 +44,7 @@ namespace NetmonetInstaller.Services
                 string embedded = ReadEmbeddedDefaultSettings();
                 if (!string.IsNullOrEmpty(embedded))
                 {
-                    File.WriteAllText(_localPath, embedded, new UTF8Encoding(false));
+                    File.WriteAllText(_localPath, NormalizeToCrLf(embedded), new UTF8Encoding(false));
                     if (logger != null)
                         logger.Info("Создан файл конфигурации по умолчанию: " + _localPath);
                 }
@@ -46,13 +52,19 @@ namespace NetmonetInstaller.Services
 
             if (File.Exists(_localPath))
             {
-                _rawContent = File.ReadAllText(_localPath, Encoding.UTF8);
+                _rawContent = NormalizeToCrLf(File.ReadAllText(_localPath, Encoding.UTF8));
                 _ini = IniFile.Parse(_rawContent);
                 if (logger != null)
                     logger.Info("Загружена локальная конфигурация: " + _localPath);
             }
             else
             {
+                string embedded = ReadEmbeddedDefaultSettings();
+                if (!string.IsNullOrEmpty(embedded))
+                {
+                    _rawContent = NormalizeToCrLf(embedded);
+                    _ini = IniFile.Parse(_rawContent);
+                }
                 if (logger != null)
                     logger.Warn("Файл settings.ini не найден, используются встроенные настройки.");
             }
@@ -73,7 +85,7 @@ namespace NetmonetInstaller.Services
                 if (logger != null)
                     logger.Info("Загрузка settings.ini из удаленного источника: " + remoteUrl);
 
-                string downloaded = FileDownloader.DownloadString(remoteUrl, timeout, logger);
+                string downloaded = NormalizeToCrLf(FileDownloader.DownloadString(remoteUrl, timeout, logger));
                 IniFile parsed = IniFile.Parse(downloaded);
 
                 if (!parsed.HasSection("RSoft") || !parsed.HasSection("Iiko"))
@@ -89,7 +101,7 @@ namespace NetmonetInstaller.Services
                 if (string.IsNullOrEmpty(remoteSelfUrl) || remoteSelfUrl.Trim().Length == 0)
                 {
                     IniFile.UpdateKeyInRawFile(_localPath, "Config", "RemoteSettingsUrl", remoteUrl);
-                    downloaded = File.ReadAllText(_localPath, Encoding.UTF8);
+                    downloaded = NormalizeToCrLf(File.ReadAllText(_localPath, Encoding.UTF8));
                     parsed = IniFile.Parse(downloaded);
                 }
 
@@ -113,10 +125,10 @@ namespace NetmonetInstaller.Services
             if (!File.Exists(_localPath))
             {
                 string embedded = ReadEmbeddedDefaultSettings();
-                File.WriteAllText(_localPath, embedded ?? "", new UTF8Encoding(false));
+                File.WriteAllText(_localPath, NormalizeToCrLf(embedded ?? ""), new UTF8Encoding(false));
             }
             IniFile.UpdateKeyInRawFile(_localPath, "Config", "RemoteSettingsUrl", url == null ? "" : url.Trim());
-            _rawContent = File.ReadAllText(_localPath, Encoding.UTF8);
+            _rawContent = NormalizeToCrLf(File.ReadAllText(_localPath, Encoding.UTF8));
             _ini = IniFile.Parse(_rawContent);
         }
 
