@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+Backup/
+logs/
+UpgradeLog.htm
+*.user
+*.suo
+*.pdb
+*.part
+setup.exe
+Setup-x86.msi
+Launcher.Console.exe
+windowsdesktop-runtime-*.exe
+dotnet-runtime-*.exe
+*.msu
+*.zip
