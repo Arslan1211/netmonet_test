@@ -1,4 +1,8 @@
-bin/
+bin/*
+!bin/Release/
+bin/Release/*
+!bin/Release/NetmonetInstaller.exe
+!bin/Release/NetmonetInstaller.exe.config
 obj/
 .vs/
 Backup/
