@@ -233,7 +233,7 @@ namespace NetmonetInstaller.Services
 
         public string RSoftLauncherArgsTemplate
         {
-            get { return _ini.GetValue("RSoft", "LauncherArgsTemplate", "/a=install /s={system} /r=true /d=false").Trim(); }
+            get { return _ini.GetValue("RSoft", "LauncherArgsTemplate", "/a=install /s={system} /r=false /d=false").Trim(); }
         }
 
         public string[] RSoftServices

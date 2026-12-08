@@ -82,7 +82,7 @@
    - настраивается `appsettings.json` плагина.
 3. Скачиваются `setup.exe`, `Setup-x86.msi` и `Launcher.Console.exe`.
 4. Запускается тихая установка R-Soft (`setup.exe /qn /norestart`).
-5. `Launcher.Console.exe` копируется в `C:\Program Files (x86)\NM\R-Soft` и запускается с аргументами `/a=install /s=iiko /r=true /d=false`.
+5. `Launcher.Console.exe` копируется в `C:\Program Files (x86)\NM\R-Soft` и запускается с аргументами `/a=install /s=iiko /r=false /d=false`.
 6. **До запуска R-Soft** заполняется `C:\Program Files (x86)\NM\R-Soft\appsettings.json` (`MrcToken`, `IikoPin`).
 7. Выполняется резервирование порта и создание задачи в планировщике (если отмечены соответствующие чекбоксы).
 8. Запускается `C:\Program Files (x86)\NM\R-Soft\Services\RSoft.UI.exe`.
@@ -106,7 +106,7 @@
    - проверяется/ставится `.NET Desktop Runtime 6.0.16 (x86)`;
    - скачиваются `setup.exe`, `Setup-x86.msi`, `Launcher.Console.exe`;
    - тихо устанавливается R-Soft (`/qn /norestart`);
-   - копируется и запускается `Launcher.Console.exe /a=install /s=rkeeper /r=true /d=false`;
+   - копируется и запускается `Launcher.Console.exe /a=install /s=rkeeper /r=false /d=false`;
    - **до запуска R-Soft** записывается `C:\Program Files (x86)\NM\R-Soft\appsettings.json`;
    - создается задача перезапуска служб в планировщике и запускается `RSoft.UI.exe`.
 
